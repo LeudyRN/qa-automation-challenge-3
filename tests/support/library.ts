@@ -4,6 +4,7 @@ import { bookId, newBook, type Book } from './books';
 
 export interface LibraryResponse {
   status: number;
+  contentType: string | undefined;
   body: string;
   durationMs: number;
 }
@@ -30,6 +31,7 @@ export const test = base.extend<{ library: Library }>({
         const response = await send();
         const result = {
           status: response.status(),
+          contentType: response.headers()['content-type'],
           body: await response.text(),
           durationMs: performance.now() - start,
         };

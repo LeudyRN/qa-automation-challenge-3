@@ -30,12 +30,12 @@ En PowerShell, usa `$env:LIBRARY_BASE_URL = 'https://rahulshettyacademy.com/Libr
 
 | Suite | Casos | Validaciones |
 | --- | ---: | --- |
-| `Addbook.php` | 2 | HTTP 200, JSON exacto con `Msg` e `ID` como cadenas, `ID = isbn + aisle`, latencia y HTTP 500 con `aisle` alfabético. |
+| `Addbook.php` | 2 | HTTP 200, JSON exacto con `Msg` e `ID` como cadenas, `ID = isbn + aisle`, latencia y HTTP 500 con cuerpo vacío cuando `aisle` es alfabético. |
 | `GetBook.php` | 2 | HTTP 200, arreglo con el libro solicitado y las claves `book_name`, `isbn`, `aisle` y `author` como cadenas, latencia y HTTP 404 con el mensaje esperado. |
 | `DeleteBook.php` | 2 | HTTP 200, objeto con `msg` como cadena, latencia y HTTP 404 con el mensaje esperado. |
 | Integración | 1 | Crea dos libros, consulta ambos, elimina ambos y comprueba que las dos consultas posteriores devuelven HTTP 404 y el mensaje esperado. Reutiliza las validaciones de las operaciones exitosas. |
 
-Las verificaciones de latencia registran cada fallo y permiten que el flujo de integración continúe hasta la verificación de ausencia. Las pruebas funcionales de consulta y eliminación crean su propio libro como precondición. Cuando el alta es la primera operación medida, una consulta previa de solo lectura prepara la conexión HTTP. El reporte incluye el código y la duración de esa consulta. El límite de 500 ms se aplica a las operaciones exitosas medidas después de establecer la conexión.
+Las respuestas JSON se comprueban contra el contrato del servicio, incluidos `Content-Type: application/json`, claves, tipos y valores esperados. Las verificaciones de latencia registran cada fallo y permiten que el flujo de integración continúe hasta la verificación de ausencia. Las pruebas funcionales de consulta y eliminación crean su propio libro como precondición. Cuando el alta es la primera operación medida, una consulta previa de solo lectura prepara la conexión HTTP. El reporte incluye el código y la duración de esa consulta. El límite de 500 ms se aplica a las operaciones exitosas medidas después de establecer la conexión.
 
 ## Datos dinámicos y reportes
 
