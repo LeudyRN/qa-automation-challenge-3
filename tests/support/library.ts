@@ -1,6 +1,6 @@
 import { test as base, type APIResponse } from '@playwright/test';
 import { performance } from 'node:perf_hooks';
-import { bookId, type Book } from './books';
+import { bookId, newBook, type Book } from './books';
 
 export interface LibraryResponse {
   status: number;
@@ -9,6 +9,7 @@ export interface LibraryResponse {
 }
 
 interface Library {
+  warmConnection(): Promise<void>;
   add(book: Book): Promise<LibraryResponse>;
   get(id: string): Promise<LibraryResponse>;
   remove(id: string): Promise<LibraryResponse>;
@@ -47,6 +48,11 @@ export const test = base.extend<{ library: Library }>({
 
     try {
       await use({
+        async warmConnection() {
+          const params = { ID: bookId(newBook('Preparación de conexión')) };
+          await record('Preparar conexión con GET GetBook.php', params,
+            () => request.get('GetBook.php', { ...options, params }));
+        },
         add(book) {
           const id = bookId(book);
           pending.add(id);

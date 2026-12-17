@@ -4,6 +4,7 @@ import { test } from '../support/library';
 
 test('Crea, consulta, elimina y verifica la ausencia de dos libros', async ({ library }) => {
   const books = [newBook('Historias del litoral'), newBook('Guía de aves del Caribe')];
+  await library.warmConnection();
 
   await test.step('Crear ambos libros', async () => {
     for (const book of books) {

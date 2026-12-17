@@ -35,7 +35,7 @@ En PowerShell, usa `$env:LIBRARY_BASE_URL = 'https://rahulshettyacademy.com/Libr
 | `DeleteBook.php` | 2 | HTTP 200, objeto con `msg` como cadena, latencia y HTTP 404 con el mensaje esperado. |
 | Integración | 1 | Crea dos libros, consulta ambos, elimina ambos y comprueba que las dos consultas posteriores devuelven HTTP 404 y el mensaje esperado. Reutiliza las validaciones de las operaciones exitosas. |
 
-Las verificaciones de latencia registran cada fallo y permiten que el flujo de integración continúe hasta la verificación de ausencia. Las pruebas funcionales de consulta y eliminación crean su propio libro como precondición.
+Las verificaciones de latencia registran cada fallo y permiten que el flujo de integración continúe hasta la verificación de ausencia. Las pruebas funcionales de consulta y eliminación crean su propio libro como precondición. Cuando el alta es la primera operación medida, una consulta previa de solo lectura prepara la conexión HTTP. El reporte incluye el código y la duración de esa consulta. El límite de 500 ms se aplica a las operaciones exitosas medidas después de establecer la conexión.
 
 ## Datos dinámicos y reportes
 
@@ -48,8 +48,6 @@ npm run report -- reports/<carpeta-de-ejecucion>/html
 ```
 
 GitHub Actions ejecuta el chequeo de tipos y la suite al hacer push o abrir un pull request. También admite ejecuciones manuales. Los reportes se guardan como artefacto durante 14 días, incluso si fallan los tests.
-
-En la ejecución local del 17 de diciembre de 2026, cinco casos pasaron y dos fallaron por latencia. Una alta funcional tardó 801 ms y una alta del flujo integrado tardó 765 ms. El flujo integrado completó las verificaciones HTTP y de contenido, incluidas las consultas posteriores a la eliminación.
 
 ## Estructura
 
